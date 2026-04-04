@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import PropTypes from 'prop-types';
 import { useApp } from '../context/AppContext';
 import { CATEGORIES } from '../data/transactions';
@@ -30,12 +31,12 @@ export default function AddTransactionModal({ open, onClose, onAdded }) {
 
   if (!open) return null;
 
-  return (
+  const modalContent = (
     <div
       onClick={e => e.target === e.currentTarget && onClose()}
-      className="fixed inset-0 z-[200] flex items-start justify-center overflow-y-auto bg-black/75 p-4 sm:items-center"
+      className="fixed inset-0 z-[200] flex items-center justify-center overflow-y-auto bg-black/75 p-4"
     >
-      <div className="slide-up my-6 w-full max-w-[400px] max-h-[calc(100vh-3rem)] overflow-y-auto rounded-2xl border border-border-2 bg-bg-2 p-[30px] sm:my-0">
+      <div className="slide-up w-full max-w-[400px] max-h-[calc(100vh-2rem)] overflow-y-auto rounded-2xl border border-border-2 bg-bg-2 p-[30px]">
         <div className="mb-[22px] font-serif text-[22px] font-medium text-text-1">
           Add transaction
         </div>
@@ -118,6 +119,8 @@ export default function AddTransactionModal({ open, onClose, onAdded }) {
       </div>
     </div>
   );
+
+  return createPortal(modalContent, document.body);
 }
 
 AddTransactionModal.propTypes = {

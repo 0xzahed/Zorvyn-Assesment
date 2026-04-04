@@ -9,7 +9,7 @@ import './styles/global.css';
 function Pages() {
   const { state } = useApp();
   return (
-    <main className="flex-1 px-7 py-7 max-w-7xl w-full mx-auto">
+    <main className="flex-1 px-4 py-5 sm:px-6 sm:py-6 lg:px-7 lg:py-7 max-w-7xl w-full mx-auto">
       {state.activePage === 'dashboard'    && <Dashboard />}
       {state.activePage === 'transactions' && <Transactions />}
       {state.activePage === 'insights'     && <Insights />}

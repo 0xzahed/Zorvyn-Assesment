@@ -49,7 +49,8 @@ body {
 button { cursor: pointer; font-family: var(--sans); }
 input, select { font-family: var(--sans); }
 
-#role-select option {
+#role-select-desktop option,
+#role-select-mobile option {
   background: #ffffff !important;
   color: #000000 !important;
 }
@@ -68,6 +69,24 @@ input, select { font-family: var(--sans); }
 @keyframes slideUp {
   from { opacity: 0; transform: translateY(20px); }
   to   { opacity: 1; transform: translateY(0); }
+}
+
+.drawer-fade-in {
+  animation: drawerFadeIn 0.2s ease forwards;
+}
+
+@keyframes drawerFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.drawer-slide-in-left {
+  animation: drawerSlideInLeft 0.24s cubic-bezier(.16,1,.3,1) forwards;
+}
+
+@keyframes drawerSlideInLeft {
+  from { opacity: 0; transform: translateX(-16px); }
+  to { opacity: 1; transform: translateX(0); }
 }
 
 .stagger-1 { animation-delay: 0.05s; opacity: 0; }

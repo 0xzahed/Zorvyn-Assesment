@@ -1,18 +1,19 @@
 import React from 'react';
+import { createPortal } from 'react-dom';
 import PropTypes from 'prop-types';
 
 export default function ConfirmDialog({ open, onClose, onConfirm, title, message }) {
   if (!open) return null;
 
-  return (
+  const dialogContent = (
     <div
       onClick={e => e.target === e.currentTarget && onClose()}
-      className="fixed inset-0 z-[200] flex items-start justify-center overflow-y-auto bg-black/75 p-4 sm:items-center"
+      className="fixed inset-0 z-[200] flex items-center justify-center overflow-y-auto bg-black/75 p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="confirm-dialog-title"
     >
-      <div className="slide-up my-6 w-full max-w-md rounded-2xl border border-border-2 bg-bg-2 p-8 sm:my-0">
+      <div className="slide-up w-full max-w-md max-h-[calc(100vh-2rem)] overflow-y-auto rounded-2xl border border-border-2 bg-bg-2 p-8">
         <h2
           id="confirm-dialog-title"
           className="font-serif text-xl font-medium mb-4 text-text-1"
@@ -46,6 +47,8 @@ export default function ConfirmDialog({ open, onClose, onConfirm, title, message
       </div>
     </div>
   );
+
+  return createPortal(dialogContent, document.body);
 }
 
 ConfirmDialog.propTypes = {
