@@ -7,12 +7,12 @@ export default function ConfirmDialog({ open, onClose, onConfirm, title, message
   return (
     <div
       onClick={e => e.target === e.currentTarget && onClose()}
-      className="fixed inset-0 bg-black/75 z-[200] flex items-center justify-center p-4"
+      className="fixed inset-0 z-[200] flex items-start justify-center overflow-y-auto bg-black/75 p-4 sm:items-center"
       role="dialog"
       aria-modal="true"
       aria-labelledby="confirm-dialog-title"
     >
-      <div className="slide-up bg-bg-2 border border-border-2 rounded-2xl p-8 w-full max-w-md">
+      <div className="slide-up my-6 w-full max-w-md rounded-2xl border border-border-2 bg-bg-2 p-8 sm:my-0">
         <h2
           id="confirm-dialog-title"
           className="font-serif text-xl font-medium mb-4 text-text-1"

@@ -21,7 +21,7 @@ export default function Dashboard() {
 
       <SummaryCards />
 
-      <div className="grid grid-cols-1 gap-3.5 lg:grid-cols-[1.7fr_1fr]">
+      <div className="grid grid-cols-[17fr_10fr] gap-3.5 max-[720px]:grid-cols-1">
         <TrendChart />
         <DonutChart />
       </div>

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useApp } from '../context/AppContext';
 import { CATEGORIES } from '../data/transactions';
 import AddTransactionModal from '../components/AddTransactionModal';
@@ -10,10 +10,31 @@ export default function Transactions() {
   const { state, dispatch, filteredTransactions } = useApp();
   const [modalOpen, setModalOpen] = useState(false);
   const [deleteConfirm, setDeleteConfirm] = useState({ open: false, id: null, desc: '' });
+  const [toast, setToast] = useState({ show: false, message: '' });
   const isAdmin = state.role === 'admin';
+
+  useEffect(() => {
+    if (!toast.show) return undefined;
+
+    const timer = setTimeout(() => {
+      setToast({ show: false, message: '' });
+    }, 2200);
+
+    return () => clearTimeout(timer);
+  }, [toast]);
+
+  const showToast = (message) => {
+    setToast({ show: true, message });
+  };
 
   return (
     <div className="fade-in">
+      {toast.show && (
+        <div className="fixed left-1/2 top-5 z-[260] -translate-x-1/2 rounded-full border border-border-2 bg-bg-2 px-5 py-2 text-[13px] text-text-1 shadow-[0_8px_30px_rgba(0,0,0,0.35)]">
+          {toast.message}
+        </div>
+      )}
+
       <div className="mb-5">
         <h1 className="font-serif text-[28px] font-medium tracking-[-0.5px] text-text-1">
           Transactions
@@ -133,12 +154,19 @@ export default function Transactions() {
         </div>
       </div>
 
-      <AddTransactionModal open={modalOpen} onClose={() => setModalOpen(false)} />
+      <AddTransactionModal
+        open={modalOpen}
+        onClose={() => setModalOpen(false)}
+        onAdded={showToast}
+      />
 
       <ConfirmDialog
         open={deleteConfirm.open}
         onClose={() => setDeleteConfirm({ open: false, id: null, desc: '' })}
-        onConfirm={() => dispatch({ type: 'DELETE_TRANSACTION', payload: deleteConfirm.id })}
+        onConfirm={() => {
+          dispatch({ type: 'DELETE_TRANSACTION', payload: deleteConfirm.id });
+          showToast('Transaction deleted successfully');
+        }}
         title="Delete transaction?"
         message={`Are you sure you want to delete "${deleteConfirm.desc}"? This action cannot be undone.`}
       />

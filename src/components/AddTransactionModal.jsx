@@ -5,7 +5,7 @@ import { CATEGORIES } from '../data/transactions';
 
 const today = new Date().toISOString().slice(0, 10);
 
-export default function AddTransactionModal({ open, onClose }) {
+export default function AddTransactionModal({ open, onClose, onAdded }) {
   const { dispatch } = useApp();
   const [form, setForm] = useState({ desc: '', amt: '', type: 'expense', cat: 'Food', date: today });
   const [error, setError] = useState('');
@@ -24,6 +24,7 @@ export default function AddTransactionModal({ open, onClose }) {
     if (!amt || amt <= 0) { setError('Enter a valid amount'); return; }
     if (!form.date) { setError('Date is required'); return; }
     dispatch({ type: 'ADD_TRANSACTION', payload: { id: Date.now(), ...form, amt } });
+    if (onAdded) onAdded('Transaction added successfully');
     onClose();
   };
 
@@ -32,9 +33,9 @@ export default function AddTransactionModal({ open, onClose }) {
   return (
     <div
       onClick={e => e.target === e.currentTarget && onClose()}
-      className="fixed inset-0 z-[200] flex items-center justify-center bg-black/75 p-4"
+      className="fixed inset-0 z-[200] flex items-start justify-center overflow-y-auto bg-black/75 p-4 sm:items-center"
     >
-      <div className="slide-up w-full max-w-[400px] rounded-2xl border border-border-2 bg-bg-2 p-[30px]">
+      <div className="slide-up my-6 w-full max-w-[400px] max-h-[calc(100vh-3rem)] overflow-y-auto rounded-2xl border border-border-2 bg-bg-2 p-[30px] sm:my-0">
         <div className="mb-[22px] font-serif text-[22px] font-medium text-text-1">
           Add transaction
         </div>
@@ -122,4 +123,5 @@ export default function AddTransactionModal({ open, onClose }) {
 AddTransactionModal.propTypes = {
   open: PropTypes.bool.isRequired,
   onClose: PropTypes.func.isRequired,
+  onAdded: PropTypes.func,
 };
