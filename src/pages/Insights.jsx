@@ -2,7 +2,7 @@ import React from 'react';
 import { useApp } from '../context/AppContext';
 import { CAT_COLORS } from '../data/transactions';
 import {
-  ResponsiveContainer, BarChart, Bar, XAxis, YAxis, Tooltip, CartesianGrid, Cell
+  ResponsiveContainer, BarChart, Bar, XAxis, YAxis, Tooltip, CartesianGrid
 } from 'recharts';
 
 const fmt = v => '৳' + Math.round(v).toLocaleString();
@@ -63,41 +63,40 @@ export default function Insights() {
     },
   ];
 
-  const maxMonthVal = Math.max(...monthlyData.flatMap(d => [d.income, d.expense]));
-
   return (
     <div className="fade-in">
-      <div style={{ marginBottom: 20 }}>
-        <h1 style={{ fontFamily: 'var(--serif)', fontSize: 28, fontWeight: 500, letterSpacing: '-0.5px', color: 'var(--text)' }}>
+      <div className="mb-5">
+        <h1 className="font-serif text-[28px] font-medium tracking-[-0.5px] text-text-1">
           Insights
         </h1>
-        <p style={{ fontSize: 13, color: 'var(--text3)', marginTop: 4 }}>
+        <p className="mt-1 text-[13px] text-text-3">
           Patterns and observations from your financial data
         </p>
       </div>
 
       {/* Insight cards */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 14, marginBottom: 24 }}>
+      <div className="mb-6 grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-3.5">
         {insights.map((ins, i) => (
-          <div key={ins.label} className={`slide-up stagger-${Math.min(i + 1, 4)}`} style={{
-            background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius)', padding: 22,
-            borderLeft: `3px solid ${ins.accent}`,
-          }}>
-            <div style={{ fontSize: 18, marginBottom: 10, color: ins.accent }}>{ins.icon}</div>
-            <div style={{ fontSize: 11, color: 'var(--text3)', textTransform: 'uppercase', letterSpacing: '0.07em', fontFamily: 'var(--mono)', marginBottom: 6 }}>{ins.label}</div>
-            <div style={{ fontSize: 22, fontWeight: 500, fontFamily: 'var(--mono)', color: 'var(--text)', letterSpacing: '-0.5px' }}>{ins.value}</div>
-            <div style={{ fontSize: 12, color: 'var(--text3)', marginTop: 5 }}>{ins.sub}</div>
+          <div
+            key={ins.label}
+            className={`slide-up stagger-${Math.min(i + 1, 4)} rounded-[12px] border border-border-1 border-l-[3px] bg-bg-2 p-[22px]`}
+            style={{ borderLeftColor: ins.accent }}
+          >
+            <div className="mb-2.5 text-[18px]" style={{ color: ins.accent }}>{ins.icon}</div>
+            <div className="mb-1.5 font-mono text-[11px] uppercase tracking-[0.07em] text-text-3">{ins.label}</div>
+            <div className="font-mono text-[22px] font-medium tracking-[-0.5px] text-text-1">{ins.value}</div>
+            <div className="mt-[5px] text-[12px] text-text-3">{ins.sub}</div>
           </div>
         ))}
       </div>
 
       {/* Monthly comparison bar chart */}
-      <div style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius)', padding: 22, marginBottom: 24 }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 18 }}>
-          <span style={{ fontSize: 13, fontWeight: 500, color: 'var(--text2)' }}>Monthly comparison</span>
-          <div style={{ display: 'flex', gap: 16, fontSize: 12, color: 'var(--text3)' }}>
-            <span style={{ display: 'flex', alignItems: 'center', gap: 5 }}><span style={{ width: 10, height: 10, borderRadius: 2, background: 'var(--green)', display: 'inline-block' }} /> Income</span>
-            <span style={{ display: 'flex', alignItems: 'center', gap: 5 }}><span style={{ width: 10, height: 10, borderRadius: 2, background: 'var(--red)', display: 'inline-block' }} /> Expenses</span>
+      <div className="mb-6 rounded-[12px] border border-border-1 bg-bg-2 p-[22px]">
+        <div className="mb-[18px] flex items-center justify-between">
+          <span className="text-[13px] font-medium text-text-2">Monthly comparison</span>
+          <div className="flex gap-4 text-[12px] text-text-3">
+            <span className="flex items-center gap-[5px]"><span className="inline-block h-2.5 w-2.5 rounded-[2px] bg-green" /> Income</span>
+            <span className="flex items-center gap-[5px]"><span className="inline-block h-2.5 w-2.5 rounded-[2px] bg-red" /> Expenses</span>
           </div>
         </div>
         <ResponsiveContainer width="100%" height={220}>
@@ -113,22 +112,25 @@ export default function Insights() {
       </div>
 
       {/* Spending by category progress */}
-      <div style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius)', padding: 22 }}>
-        <div style={{ fontSize: 13, fontWeight: 500, color: 'var(--text2)', marginBottom: 18 }}>Spending by category</div>
+      <div className="rounded-[12px] border border-border-1 bg-bg-2 p-[22px]">
+        <div className="mb-[18px] text-[13px] font-medium text-text-2">Spending by category</div>
         {catTotals.length === 0 ? (
-          <div style={{ textAlign: 'center', padding: 30, color: 'var(--text3)' }}>No expense data yet</div>
+          <div className="p-[30px] text-center text-text-3">No expense data yet</div>
         ) : (
           catTotals.map(([cat, val]) => {
             const max = catTotals[0][1];
             const pct = Math.round(val / max * 100);
             return (
-              <div key={cat} style={{ marginBottom: 14 }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 13, marginBottom: 5 }}>
-                  <span style={{ color: 'var(--text2)' }}>{cat}</span>
-                  <span style={{ fontFamily: 'var(--mono)', color: 'var(--text3)', fontSize: 12 }}>{fmt(val)}</span>
+              <div key={cat} className="mb-3.5">
+                <div className="mb-[5px] flex justify-between text-[13px]">
+                  <span className="text-text-2">{cat}</span>
+                  <span className="font-mono text-[12px] text-text-3">{fmt(val)}</span>
                 </div>
-                <div style={{ height: 6, background: 'var(--bg4)', borderRadius: 4, overflow: 'hidden' }}>
-                  <div style={{ height: '100%', width: `${pct}%`, background: CAT_COLORS[cat] || '#888', borderRadius: 4, transition: 'width .6s ease' }} />
+                <div className="h-1.5 overflow-hidden rounded bg-bg-4">
+                  <div
+                    className="h-full rounded transition-[width] duration-[600ms] ease-in-out"
+                    style={{ width: `${pct}%`, background: CAT_COLORS[cat] || '#888' }}
+                  />
                 </div>
               </div>
             );

@@ -49,6 +49,11 @@ body {
 button { cursor: pointer; font-family: var(--sans); }
 input, select { font-family: var(--sans); }
 
+#role-select option {
+  background: #ffffff !important;
+  color: #000000 !important;
+}
+
 .fade-in {
   animation: fadeIn 0.35s ease forwards;
 }

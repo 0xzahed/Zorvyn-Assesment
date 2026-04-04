@@ -9,6 +9,7 @@ export default function AddTransactionModal({ open, onClose }) {
   const { dispatch } = useApp();
   const [form, setForm] = useState({ desc: '', amt: '', type: 'expense', cat: 'Food', date: today });
   const [error, setError] = useState('');
+  const fieldClassName = 'w-full rounded-lg border border-border-2 bg-bg-3 px-3 py-[9px] text-[13px] text-text-1 outline-none';
 
   useEffect(() => {
     if (open) setForm({ desc: '', amt: '', type: 'expense', cat: 'Food', date: today });
@@ -31,61 +32,84 @@ export default function AddTransactionModal({ open, onClose }) {
   return (
     <div
       onClick={e => e.target === e.currentTarget && onClose()}
-      style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.75)', zIndex: 200, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 16 }}
+      className="fixed inset-0 z-[200] flex items-center justify-center bg-black/75 p-4"
     >
-      <div className="slide-up" style={{ background: 'var(--bg2)', border: '1px solid var(--border2)', borderRadius: 16, padding: 30, width: 400, maxWidth: '100%' }}>
-        <div style={{ fontFamily: 'var(--serif)', fontSize: 22, fontWeight: 500, marginBottom: 22, color: 'var(--text)' }}>
+      <div className="slide-up w-full max-w-[400px] rounded-2xl border border-border-2 bg-bg-2 p-[30px]">
+        <div className="mb-[22px] font-serif text-[22px] font-medium text-text-1">
           Add transaction
         </div>
 
         {error && (
-          <div style={{ background: 'var(--red-bg)', border: '1px solid var(--red)', borderRadius: 8, padding: '8px 12px', marginBottom: 14, fontSize: 12, color: 'var(--red)' }}>
+          <div className="mb-3.5 rounded-lg border border-red bg-[var(--red-bg)] px-3 py-2 text-[12px] text-red">
             {error}
           </div>
         )}
 
-        {[
-          { label: 'Description', el: <input value={form.desc} onChange={e => set('desc', e.target.value)} placeholder="e.g. Grocery run" /> },
-          { label: 'Amount (BDT)', el: <input type="number" value={form.amt} onChange={e => set('amt', e.target.value)} placeholder="0" min="0" /> },
-          {
-            label: 'Type', el: (
-              <select value={form.type} onChange={e => set('type', e.target.value)}>
-                <option value="income">Income</option>
-                <option value="expense">Expense</option>
-              </select>
-            )
-          },
-          {
-            label: 'Category', el: (
-              <select value={form.cat} onChange={e => set('cat', e.target.value)}>
-                {CATEGORIES.map(c => <option key={c}>{c}</option>)}
-              </select>
-            )
-          },
-          { label: 'Date', el: <input type="date" value={form.date} onChange={e => set('date', e.target.value)} /> },
-        ].map(({ label, el }) => (
-          <div key={label} style={{ marginBottom: 14 }}>
-            <label style={{ display: 'block', fontSize: 11, color: 'var(--text3)', textTransform: 'uppercase', letterSpacing: '0.07em', fontFamily: 'var(--mono)', marginBottom: 5 }}>{label}</label>
-            {React.cloneElement(el, {
-              style: {
-                width: '100%', background: 'var(--bg3)', border: '1px solid var(--border2)',
-                borderRadius: 8, padding: '9px 12px', color: 'var(--text)', fontSize: 13,
-                outline: 'none', ...el.props.style
-              }
-            })}
-          </div>
-        ))}
+        <div className="mb-3.5">
+          <label className="mb-[5px] block font-mono text-[11px] uppercase tracking-[0.07em] text-text-3">Description</label>
+          <input
+            value={form.desc}
+            onChange={e => set('desc', e.target.value)}
+            placeholder="e.g. Grocery run"
+            className={fieldClassName}
+          />
+        </div>
 
-        <div style={{ display: 'flex', gap: 10, justifyContent: 'flex-end', marginTop: 22 }}>
+        <div className="mb-3.5">
+          <label className="mb-[5px] block font-mono text-[11px] uppercase tracking-[0.07em] text-text-3">Amount (BDT)</label>
+          <input
+            type="number"
+            value={form.amt}
+            onChange={e => set('amt', e.target.value)}
+            placeholder="0"
+            min="0"
+            className={fieldClassName}
+          />
+        </div>
+
+        <div className="mb-3.5">
+          <label className="mb-[5px] block font-mono text-[11px] uppercase tracking-[0.07em] text-text-3">Type</label>
+          <select
+            value={form.type}
+            onChange={e => set('type', e.target.value)}
+            className={`${fieldClassName} cursor-pointer`}
+          >
+            <option value="income">Income</option>
+            <option value="expense">Expense</option>
+          </select>
+        </div>
+
+        <div className="mb-3.5">
+          <label className="mb-[5px] block font-mono text-[11px] uppercase tracking-[0.07em] text-text-3">Category</label>
+          <select
+            value={form.cat}
+            onChange={e => set('cat', e.target.value)}
+            className={`${fieldClassName} cursor-pointer`}
+          >
+            {CATEGORIES.map(c => <option key={c}>{c}</option>)}
+          </select>
+        </div>
+
+        <div className="mb-3.5">
+          <label className="mb-[5px] block font-mono text-[11px] uppercase tracking-[0.07em] text-text-3">Date</label>
+          <input
+            type="date"
+            value={form.date}
+            onChange={e => set('date', e.target.value)}
+            className={fieldClassName}
+          />
+        </div>
+
+        <div className="mt-[22px] flex justify-end gap-[10px]">
           <button
             onClick={onClose}
-            style={{ background: 'var(--bg3)', border: '1px solid var(--border2)', borderRadius: 8, padding: '9px 18px', color: 'var(--text2)', fontSize: 13 }}
+            className="rounded-lg border border-border-2 bg-bg-3 px-[18px] py-[9px] text-[13px] text-text-2"
           >
             Cancel
           </button>
           <button
             onClick={save}
-            style={{ background: 'var(--blue)', border: 'none', borderRadius: 8, padding: '9px 22px', color: '#fff', fontSize: 13, fontWeight: 500 }}
+            className="rounded-lg border-none bg-blue px-[22px] py-[9px] text-[13px] font-medium text-white"
           >
             Save transaction
           </button>

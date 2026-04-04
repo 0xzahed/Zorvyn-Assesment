@@ -1,7 +1,7 @@
 import React from 'react';
 import {
   ResponsiveContainer, AreaChart, Area, XAxis, YAxis,
-  Tooltip, CartesianGrid, PieChart, Pie, Cell, Legend
+  Tooltip, CartesianGrid, PieChart, Pie, Cell
 } from 'recharts';
 import { useApp } from '../context/AppContext';
 import { TREND_DATA, CAT_COLORS } from '../data/transactions';
@@ -11,9 +11,9 @@ const fmt = v => '৳' + Math.round(v).toLocaleString();
 const CustomTooltip = ({ active, payload, label }) => {
   if (active && payload && payload.length) {
     return (
-      <div style={{ background: 'var(--bg3)', border: '1px solid var(--border2)', borderRadius: 8, padding: '10px 14px' }}>
-        <div style={{ fontSize: 11, color: 'var(--text3)', marginBottom: 4, fontFamily: 'var(--mono)' }}>{label}</div>
-        <div style={{ fontSize: 16, fontWeight: 500, color: 'var(--blue)', fontFamily: 'var(--mono)' }}>
+      <div className="rounded-lg border border-border-2 bg-bg-3 px-[14px] py-[10px]">
+        <div className="mb-1 font-mono text-[11px] text-text-3">{label}</div>
+        <div className="font-mono text-[16px] font-medium text-blue">
           {fmt(payload[0].value)}
         </div>
       </div>
@@ -30,10 +30,10 @@ export function TrendChart() {
   );
 
   return (
-    <div style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius)', padding: 22 }}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 18 }}>
-        <span style={{ fontSize: 13, fontWeight: 500, color: 'var(--text2)' }}>Balance trend</span>
-        <span style={{ fontSize: 11, color: 'var(--text3)', fontFamily: 'var(--mono)' }}>Last 6 months</span>
+    <div className="rounded-[12px] border border-border-1 bg-bg-2 p-[22px]">
+      <div className="mb-[18px] flex items-center justify-between">
+        <span className="text-[13px] font-medium text-text-2">Balance trend</span>
+        <span className="font-mono text-[11px] text-text-3">Last 6 months</span>
       </div>
       <ResponsiveContainer width="100%" height={200}>
         <AreaChart data={data} margin={{ top: 4, right: 4, left: 0, bottom: 0 }}>
@@ -74,13 +74,13 @@ export function DonutChart() {
   const total = data.reduce((a, d) => a + d.value, 0);
 
   return (
-    <div style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius)', padding: 22 }}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10 }}>
-        <span style={{ fontSize: 13, fontWeight: 500, color: 'var(--text2)' }}>Spending breakdown</span>
-        <span style={{ fontSize: 11, color: 'var(--text3)', fontFamily: 'var(--mono)' }}>By category</span>
+    <div className="rounded-[12px] border border-border-1 bg-bg-2 p-[22px]">
+      <div className="mb-2.5 flex items-center justify-between">
+        <span className="text-[13px] font-medium text-text-2">Spending breakdown</span>
+        <span className="font-mono text-[11px] text-text-3">By category</span>
       </div>
       {data.length === 0 ? (
-        <div style={{ textAlign: 'center', padding: 40, color: 'var(--text3)' }}>No expense data</div>
+        <div className="p-10 text-center text-text-3">No expense data</div>
       ) : (
         <>
           <ResponsiveContainer width="100%" height={160}>
@@ -93,10 +93,13 @@ export function DonutChart() {
               <Tooltip formatter={(value) => [fmt(value), '']} contentStyle={{ background: 'var(--bg3)', border: '1px solid var(--border2)', borderRadius: 8, fontFamily: 'var(--mono)', fontSize: 13 }} />
             </PieChart>
           </ResponsiveContainer>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px 16px', marginTop: 12 }}>
+          <div className="mt-3 flex flex-wrap gap-y-2.5 gap-x-4">
             {data.map(d => (
-              <div key={d.name} style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 12, color: 'var(--text2)' }}>
-                <span style={{ width: 10, height: 10, borderRadius: 2, background: CAT_COLORS[d.name] || '#888', flexShrink: 0 }} />
+              <div key={d.name} className="flex items-center gap-1.5 text-[12px] text-text-2">
+                <span
+                  className="inline-block h-2.5 w-2.5 shrink-0 rounded-[2px]"
+                  style={{ background: CAT_COLORS[d.name] || '#888' }}
+                />
                 {d.name} {total > 0 ? `${Math.round(d.value / total * 100)}%` : ''}
               </div>
             ))}

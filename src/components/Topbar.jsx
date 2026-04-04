@@ -44,7 +44,7 @@ export default function Topbar() {
             id="role-select"
             value={state.role}
             onChange={e => dispatch({ type: 'SET_ROLE', payload: e.target.value })}
-            className="bg-transparent border-none text-text-1 text-[13px] cursor-pointer outline-none font-sans"
+            className="bg-transparent border-none text-text-1 text-[13px] cursor-pointer outline-none font-sans [&>option]:bg-white [&>option]:text-black"
             aria-label="User role selector"
           >
             <option value="viewer">Viewer</option>

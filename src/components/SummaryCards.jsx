@@ -44,30 +44,25 @@ export default function SummaryCards() {
   ];
 
   return (
-    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: 14, marginBottom: 24 }}>
+    <div className="mb-6 grid grid-cols-[repeat(auto-fit,minmax(180px,1fr))] gap-3.5">
       {cards.map((card, i) => (
         <div
           key={card.label}
-          className={`slide-up stagger-${i + 1}`}
-          style={{
-            background: 'var(--bg2)',
-            border: '1px solid var(--border)',
-            borderRadius: 'var(--radius)',
-            padding: '20px 22px',
-            position: 'relative',
-            overflow: 'hidden',
-          }}
+          className={`slide-up stagger-${i + 1} relative overflow-hidden rounded-[12px] border border-border-1 bg-bg-2 px-[22px] py-5`}
         >
-          <div style={{ fontSize: 11, color: 'var(--text3)', textTransform: 'uppercase', letterSpacing: '0.08em', fontFamily: 'var(--mono)', marginBottom: 10 }}>
+          <div className="mb-2.5 font-mono text-[11px] uppercase tracking-[0.08em] text-text-3">
             {card.label}
           </div>
-          <div style={{ fontSize: 26, fontWeight: 500, fontFamily: 'var(--mono)', letterSpacing: '-1px', lineHeight: 1, color: card.valueColor }}>
+          <div
+            className="font-mono text-[26px] font-medium leading-none tracking-[-1px]"
+            style={{ color: card.valueColor }}
+          >
             {card.value}
           </div>
-          <div style={{ fontSize: 12, color: card.subColor, marginTop: 8 }}>
+          <div className="mt-2 text-[12px]" style={{ color: card.subColor }}>
             {card.sub}
           </div>
-          <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, height: 3, background: card.accent }} />
+          <div className="absolute inset-x-0 bottom-0 h-[3px]" style={{ background: card.accent }} />
         </div>
       ))}
     </div>
