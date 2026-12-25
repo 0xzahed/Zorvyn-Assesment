@@ -38,8 +38,8 @@ Visit `http://localhost:5173` after running the development server.
 
 1. **Clone the repository**
    ```bash
-   git clone <repository-url>
-   cd Zorvyn_Assesment
+   git clone https://github.com/0xzahed/Zorvyn-Assesment.git
+   cd Zorvyn-Assesment
    ```
 
 2. **Install dependencies**
